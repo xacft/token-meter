@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "local.token-meter",
+  "name": "Token Meter",
+  "version": "0.2.0",
+  "description": "会话 token 计量：每次模型调用返回用量后更新，包含运行中、失败和取消轮次的已确认消耗。",
+  "main": "main.js",
+  "renderer": "renderer.mjs",
+  "rendererActions": [
+    "plugin.call"
+  ],
+  "rendererCallMethods": [
+    "meter.snapshot"
+  ],
+  "permissions": [
+    "renderer.extension",
+    "usage.read",
+    "models.list"
+  ],
+  "engines": {
+    "piDesktop": ">=0.24.0"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "safetyNotes": "通过 Node SQLite 只读连接读取本机 PI-Desktop 用量库的当前会话计数与状态（含运行中、失败和取消），只查询 turns 用量字段，不查询消息表或凭据；根据宿主提供的插件数据目录定位数据库。渲染层只检查调用生命周期事件的类型和会话 id 来触发刷新，不处理正文。数据库不可用时明确降级为已完成统计；不发起网络请求，不改写数据库。"
+}
