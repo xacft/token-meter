@@ -1,3 +1,5 @@
 /.codegraph/
 /node_modules/
 /dist/local.token-meter-0.1.0.piplug
+/dist/*.original.piplug
+/ANALYSIS.md
