@@ -46,9 +46,17 @@
 - 两个数据源都不可用：显示“token —”与错误提示，不把读取失败显示成零消耗。
 - 会话切换及热重载后，旧异步响应不会覆盖新会话/新实例的数据。
 
+## 安装
+
+1. 打开 [v0.2.0 发布页](https://github.com/xacft/token-meter/releases/tag/v0.2.0)，下载 `local.token-meter-0.2.0.piplug`。
+2. 在 PI-Desktop 的插件管理中导入该文件，按提示授予清单中声明的权限并启用插件。
+3. 打开会话后，输入框控制栏会显示已确认的 token 用量。
+
+成品包的 SHA-256 校验值见 [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt)。
+
 ## 开发与测试
 
-核心文件：`main.js`（聚合和生命周期）、`usage-store.js`（本地只读用量）、`renderer.mjs`（输入框计量条）。`ANALYSIS.md` 保留原问题分析和实施补充。
+核心文件：`main.js`（聚合和生命周期）、`usage-store.js`（本地只读用量）、`renderer.mjs`（输入框计量条）。
 
 使用提供 `node:sqlite` 的 Node 22.13+ / Node 24：
 

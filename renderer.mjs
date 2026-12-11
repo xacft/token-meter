@@ -119,8 +119,8 @@ function setState(patch) {
 function formatTokens(value) {
   const n = Number(value) || 0;
   if (n >= 1e9) return `${(n / 1e9).toFixed(n >= 1e10 ? 0 : 1)}B`;
-  if (n >= 1e6) return `${(n / 1e6).toFixed(2).replace(/\\.0+$/, '')}M`;
-  if (n >= 1e3) return `${(n / 1e3).toFixed(1).replace(/\\.0$/, '')}K`;
+  if (n >= 1e6) return `${(n / 1e6).toFixed(2).replace(/\.0+$/, '')}M`;
+  if (n >= 1e3) return `${(n / 1e3).toFixed(1).replace(/\.0$/, '')}K`;
   return String(Math.round(n));
 }
 
@@ -212,7 +212,7 @@ function tooltip(data) {
   if (data.model) lines.push(`模型：${data.model}`);
   if (data.running) lines.push('状态：正在生成；每次调用返回用量后更新，尚未返回的用量不估算');
   lines.push('点击切换详细 / 简洁显示');
-  return lines.join('\\n');
+  return lines.join('\n');
 }
 
 function part(key, className, text) {
@@ -239,7 +239,7 @@ function Meter() {
       'div',
       {
         className: 'pi-token-meter pi-token-meter--error pi-token-meter--muted',
-        title: `Token 计量暂不可用\\n${snap.error || ''}`,
+        title: `Token 计量暂不可用\n${snap.error || ''}`,
         role: 'status',
       },
       part('dot', 'pi-token-meter__dot', ''),
